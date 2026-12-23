@@ -58,7 +58,14 @@ class ResponseAgent :
 
         if retry_count >0 and feedback :
             logger .info ("Response Agent: Integrating evaluator feedback for self-correction...")
-            prompt_content +=f"\n\n=== REFINEMENT REQUEST ===\n" f"Your previous answer was rejected by the Evaluator Agent.\n" f"Previous Answer: {prev_response }\n" f"Evaluator Critique & Instructions: {feedback }\n" f"Please correct the answer while keeping it concise, direct, and grounded. " f"Use only the citations needed to verify the answer."
+            prompt_content += (
+                f"\n\n=== REFINEMENT REQUEST ===\n"
+                f"Your previous answer was rejected by the Evaluator Agent.\n"
+                f"Previous Answer: {prev_response }\n"
+                f"Evaluator Critique & Instructions: {feedback }\n"
+                f"Please correct the answer while keeping it concise, direct, and grounded. "
+                f"Use only the citations needed to verify the answer."
+            )
 
 
         try :

@@ -81,13 +81,13 @@ def load_txt (file_path :str )->List [Document ]:
     """
     filename =os .path .basename (file_path )
     try :
-        with open (file_path ,"r",encoding ="utf-8",errors ="ignore")as f :
+        with open (file_path ,"r",encoding ="utf-8")as f :
             content =f .read ()
 
         metadata ={
         "source":filename ,
         "page":1 ,
-        "file_path":file_path 
+        "file_path":file_path
         }
         logger .info (f"Successfully loaded text from TXT file {filename }.")
         return [Document (page_content =content ,metadata =metadata )]

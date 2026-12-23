@@ -91,9 +91,8 @@ class EvaluatorAgent :
         except Exception as e :
             logger .error (f"Error during Evaluator Agent execution: {e }")
 
-
             return {
-            "eval_grounded":True ,
-            "eval_feedback":f"Evaluator error occurred: {e }. Passing through.",
-            "retry_count":retry_count 
+            "eval_grounded":False ,
+            "eval_feedback":f"Evaluator error occurred: {e }. Passing through without evaluation.",
+            "retry_count":retry_count
             }
