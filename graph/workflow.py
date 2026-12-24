@@ -6,7 +6,7 @@ from agents .evaluator import EvaluatorAgent
 from config .settings import logger 
 
 
-retrieval_agent =RetrievalAgent (top_k =5 )
+retrieval_agent =RetrievalAgent (top_k =8 )
 response_agent =ResponseAgent ()
 evaluator_agent =EvaluatorAgent ()
 

@@ -94,5 +94,5 @@ class EvaluatorAgent :
             return {
             "eval_grounded":False ,
             "eval_feedback":f"Evaluator error occurred: {e }. Passing through without evaluation.",
-            "retry_count":retry_count
+            "retry_count":retry_count +1
             }

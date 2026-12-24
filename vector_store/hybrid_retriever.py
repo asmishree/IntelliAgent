@@ -51,10 +51,9 @@ class HybridRetriever(BaseRetriever):
         sparse_docs = []
         if self.sparse_retriever is not None:
             try:
-                retriever_copy = type(self.sparse_retriever).from_documents(
-                    self.sparse_retriever.documents, k=fetch_k
-                ) if hasattr(self.sparse_retriever, 'from_documents') else self.sparse_retriever
-                sparse_docs = retriever_copy.invoke(query)
+                if hasattr(self.sparse_retriever, "k"):
+                    self.sparse_retriever.k = fetch_k
+                sparse_docs = self.sparse_retriever.invoke(query)
                 logger.info(f"Sparse retrieval: {len(sparse_docs)} documents found")
             except Exception as e:
                 logger.error(f"Error in sparse retrieval: {e}")

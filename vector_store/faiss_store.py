@@ -199,6 +199,10 @@ def build_vector_store(chunks: List[Document], path: str = None) -> SimpleVector
     logger.info(f"Building simple vector store with {len(chunks)} chunks...")
 
     db = SimpleVectorStore(persist_dir)
+    # Rebuild from scratch: ingestion always receives the full document set, and the
+    # BM25 index is rebuilt from these chunks only, so keep the dense index in sync.
+    db.chunks = []
+    db.embeddings = None
     db.add_documents(chunks)
 
     logger.info(f"Simple vector store built with {len(db.chunks)} chunks")

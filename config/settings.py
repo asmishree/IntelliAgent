@@ -20,7 +20,7 @@ DEFAULT_EMBEDDING_PROVIDER = os.getenv("DEFAULT_EMBEDDING_PROVIDER", "openai").l
 
 DEFAULT_MODELS = {
     "openai": os.getenv("DEFAULT_LLM_MODEL", "gpt-4o-mini"),
-    "groq": os.getenv("DEFAULT_LLM_MODEL", "llama-3.1-8b-instant"),
+    "groq": os.getenv("DEFAULT_LLM_MODEL", "openai/gpt-oss-120b"),
 }
 
 def get_llm(provider: str = None, model: str = None, temperature: float = 0.0, **kwargs):
