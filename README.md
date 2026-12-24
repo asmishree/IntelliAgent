@@ -1,4 +1,16 @@
-## IntelliAgent: Multi-Agent Self-Correcting RAG Knowledge Assistant
+## IntelliAgent - Self-Correcting Multi-Agent RAG Assistant
+
+**Tools:** LangGraph · FAISS · BM25 · OpenAI GPT-4o · text-embedding-3-small · Docker · Streamlit
+
+◦ Engineered a 4-Agent LangGraph LangChain RAG Pipeline (Ingestion, Retrieval, Response, Evaluator)
+with an automated self-correction loop that performs structured JSON fact-grounding audits to eliminate
+hallucinations across multi-document queries.
+
+◦ Built a Hybrid Retrieval Engine Dockerized Streamlit App combining LangChain document chunking
+(PyMuPDF), vector search (OpenAI embeddings), and sparse BM25 matching via Reciprocal Rank Fusion
+(RRF), featuring conversational memory and interactive source-page citations.
+
+---
 
 IntelliAgent is a complete, production-grade Multi-Agent RAG-powered Knowledge Assistant designed to answer complex natural-language queries across multiple uploaded documents (PDF/TXT). Driven by a manually engineered **LangGraph StateGraph**, it couples standard similarity search with dense-sparse **Hybrid Retrieval (FAISS + BM25)**, grounded LLM generation, and an automated **Evaluator Agent** that runs factual grounding audits to eliminate hallucinations and enforce source-cited accuracy.
 
